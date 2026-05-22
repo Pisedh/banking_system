@@ -17,8 +17,25 @@ class Account extends Model
         'balance' => 'decimal:2'
     ];
 
-    public function user(){
-        return $this->belongsTo(User::class)
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
+
+    public function sentTransactions(){
+        return $this->hasMany(
+            Transaction::class,
+            'sender_account_id'
+        );
+    }
+
+    public function receivedTransactions(){
+    return $this->hasMany(
+        Transaction::class,
+        'receiver_account_id'
+    );
+    }
+
+
 
 }
